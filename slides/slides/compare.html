@@ -1,0 +1,16 @@
+<section id="compare">
+<p class="label">3 · Mitigation techniques</p>
+<h2>Comparison of defenses</h2>
+<div class="rule"></div>
+<table style="font-size:24px; color:#2B2F36; width:1664px;">
+<tr><th style="width:22%; text-align:left;">Defense</th><th style="width:14%; text-align:left;">Layer</th><th style="width:18%; text-align:left;">Stops the demo</th><th style="text-align:left;">Limitation</th></tr>
+<tr><td>Frame busting (JavaScript)</td><td>Page script</td><td>Until sandbox is added</td><td>Can be disabled by the framing page</td></tr>
+<tr><td>X-Frame-Options</td><td>HTTP header</td><td>Yes</td><td>Only DENY or SAMEORIGIN, with no list of allowed origins</td></tr>
+<tr><td>CSP frame-ancestors</td><td>HTTP header</td><td>Yes</td><td>Must be sent as a header. It is ignored in a meta tag.</td></tr>
+<tr><td>SameSite cookies</td><td>Cookie attribute</td><td>Partly</td><td>The framed site loads without the session. Actions that need no login are not covered.</td></tr>
+<tr><td>Confirmation of sensitive actions</td><td>Application design</td><td>Partly</td><td>Adds a step for the user</td></tr>
+</table>
+<p class="muted small" style="margin-top:32px;">OWASP recommends CSP frame-ancestors, with X-Frame-Options for older browsers.</p>
+<div class="foot"><p>Clickjacking: Attack and Mitigation</p><p class="pageno"></p></div>
+<aside>A summary of the defenses. Frame busting is fragile. The headers are enforced by the browser and are the recommended fix; CSP frame-ancestors is the current standard and X-Frame-Options covers older browsers. SameSite cookies and confirmation steps reduce the damage further.</aside>
+</section>

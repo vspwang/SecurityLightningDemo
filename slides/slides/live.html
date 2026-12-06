@@ -1,0 +1,14 @@
+<section id="live">
+<p class="label">2 · Live demo</p>
+<h2>Live demonstration</h2>
+<div class="rule"></div>
+<table style="font-size:28px; color:#2B2F36; width:1664px;">
+<tr><th style="width:10%; text-align:left;">Step</th><th style="width:30%; text-align:left;">Change</th><th style="text-align:left;">Expected result</th></tr>
+<tr><td>1</td><td>Add the iframe</td><td>The attacker’s page is a copy of the target. The attacker’s button is still visible.</td></tr>
+<tr><td>2</td><td>Hide and align the button</td><td>The page looks unchanged. Clicking “Explore Menu” opens hacked.html.</td></tr>
+<tr><td>2r</td><td>Outline the button in red</td><td>Shows where the invisible button is.</td></tr>
+</table>
+<p class="muted mono" style="font-size:26px; margin-top:48px;">$ ~/clickjacking/demo/stage.sh &lt;step&gt;   then reload with Ctrl+Shift+R</p>
+<div class="foot"><p>Clickjacking: Attack and Mitigation</p><p class="pageno"></p></div>
+<aside>DEMO. In the VM: stage.sh 1, reload the attacker tab, and compare it with the real site in the other tab. Then stage.sh 2: hover over Explore Menu, click, and the browser goes to “You Have Been Hacked”. Then stage.sh 2r and reload to show the red outline.</aside>
+</section>

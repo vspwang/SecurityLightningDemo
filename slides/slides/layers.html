@@ -1,0 +1,25 @@
+<section id="layers">
+<p class="label">1 · Introduction</p>
+<h2>How the attack works</h2>
+<div class="rule"></div>
+<div class="cols" style="align-items:flex-start;">
+<div style="position:relative; width:800px; height:560px;">
+<div style="position:absolute; left:0; top:0; width:600px; height:380px; background:#DDE1E7;"></div>
+<p style="position:absolute; left:24px; top:16px; width:540px; font-size:24px; color:#2B2F36;">(1) Attacker page</p>
+<div style="position:absolute; left:100px; top:90px; width:600px; height:380px; background:#FFFFFF; border:2px solid #1F4E79; box-sizing:border-box;"></div>
+<p style="position:absolute; left:124px; top:106px; width:540px; font-size:24px; color:#1F4E79;">(2) Target site in an iframe</p>
+<div style="position:absolute; left:160px; top:280px; width:300px; height:88px; background:#1F4E79;"></div>
+<p style="position:absolute; left:160px; top:304px; width:300px; text-align:center; font-size:28px; color:#FAFAF7;">Explore Menu</p>
+<div style="position:absolute; left:150px; top:270px; width:320px; height:108px; border:3px dashed #A4262C; box-sizing:border-box;"></div>
+<p style="position:absolute; left:490px; top:300px; width:300px; font-size:24px; color:#A4262C;">(3) Invisible button</p>
+<p style="position:absolute; left:100px; top:500px; width:700px; font-size:24px; color:#5B6270;">Layers stack from back (1) to front (3).</p>
+</div>
+<div class="col" style="gap:36px;">
+<div class="kv"><h3>(1) Attacker page</h3><p>A page the attacker controls. The victim is lured to it by a link.</p></div>
+<div class="kv"><h3>(2) Target site</h3><p>Loaded in a borderless iframe that fills the window, so the page looks legitimate.</p></div>
+<div class="kv"><h3>(3) Invisible button</h3><p>A transparent element aligned exactly over a real button. It receives the click.</p></div>
+</div>
+</div>
+<div class="foot"><p>Clickjacking: Attack and Mitigation</p><p class="pageno"></p></div>
+<aside>There are three layers. The attacker’s page at the back, the real site in a full-window iframe, and an invisible button lined up with a real button. The lab hides the attacker’s button over a visible target. The classic variant reverses this: the target frame is made transparent and placed over bait, so the user’s click performs a real action on the target site.</aside>
+</section>

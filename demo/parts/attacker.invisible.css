@@ -1,0 +1,37 @@
+
+
+iframe {
+    /* Task 1: cover the whole page, no border */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+
+}
+
+button{
+    /* Given button code for size and shape. You do not need to edit this. */
+    position: absolute;
+    border: none;
+    color: white;
+    padding: 35px 35px;
+    text-align: center;
+    font-size: 40px;
+    border-radius: 15px;
+    /* end of given button code */
+
+
+    /* TODO: edit/add attributes below for the malicious button (Task 2) */
+    /* You will want to change the button's position on the page and 
+       make the button transparent */
+    /* Task 2: move it over "Explore Menu" and make it invisible */
+    margin-left: 45px;
+    margin-top: 353px;
+    z-index: 10;
+    cursor: pointer;                 /* same hand cursor as the real button */
+    color: transparent;              /* font color */
+    background-color: transparent;   /* button's background color */
+
+  }

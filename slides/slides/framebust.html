@@ -1,0 +1,29 @@
+<section id="framebust">
+<p class="label">3 · Mitigation techniques</p>
+<h2>Mitigation 1: frame busting</h2>
+<div class="rule"></div>
+<div class="cols" style="align-items:flex-start;">
+<div style="width:820px; display:flex; flex-direction:column;">
+<p class="cap">defender/index.html (Task 3)</p>
+<div class="code">
+<p><span class="k">function</span> makeThisFrameOnTop() {</p>
+<p>&#160;&#160;<span class="k">if</span> (window.top !== window.self) {</p>
+<p>&#160;&#160;&#160;&#160;window.top.location =</p>
+<p>&#160;&#160;&#160;&#160;&#160;&#160;window.self.location;</p>
+<p>&#160;&#160;}</p>
+<p>}</p>
+</div>
+<p class="small muted" style="margin-top:20px;">Called from window.onload on the target page.</p>
+</div>
+<div class="col">
+<ul>
+<li>A client-side defense written in JavaScript by the target site</li>
+<li>If the page is framed, it navigates the whole tab to the target site</li>
+<li>Result in the demo: the attacker’s page is replaced by www.cjlab.com</li>
+</ul>
+<p class="small" style="margin-top:24px; border-left:4px solid #1F4E79; padding-left:20px;"><b>Observation.</b> Firefox 154 blocks this redirect by default (SecurityError). A cross-origin frame may not navigate the top window without user interaction.</p>
+</div>
+</div>
+<div class="foot"><p>Clickjacking: Attack and Mitigation</p><p class="pageno"></p></div>
+<aside>DEMO: stage.sh 3, then reload. The tab is redirected to the real site. Note that current Firefox already blocks this kind of redirect, so for the demo I disabled that behavior with the about:config setting dom.security.framebusting_intervention.enabled. After this step the tab is on cjlab.com, so for the next step type the attacker’s address again.</aside>
+</section>

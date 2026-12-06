@@ -1,0 +1,14 @@
+<section id="whyworks">
+<p class="label">1 · Introduction</p>
+<h2>Why browsers permit it</h2>
+<div class="rule"></div>
+<ul>
+<li><b>Framing is a normal feature.</b> Video embeds, maps and payment widgets all use iframes.</li>
+<li><b>The Same-Origin Policy restricts reading, not display.</b> The attacker cannot read the framed page, but can show it and place elements over it.</li>
+<li><b>CSS controls the stacking order.</b> With <span class="mono">opacity</span>, <span class="mono">position</span> and <span class="mono">z-index</span>, the attacker decides which element receives the click.</li>
+<li><b>Cookies may be sent with the framed request.</b> The victim can be logged in inside the frame.</li>
+</ul>
+<p class="muted" style="margin-top:32px;">As a result, protection is opt-in. The target site must tell the browser not to frame it.</p>
+<div class="foot"><p>Clickjacking: Attack and Mitigation</p><p class="pageno"></p></div>
+<aside>Browsers allow this because framing is legitimate and common. The Same-Origin Policy only prevents the attacker from reading the frame’s content. It does not prevent display or overlap. So by default a site is framable, and protection depends on the site opting out.</aside>
+</section>

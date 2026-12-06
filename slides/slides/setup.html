@@ -1,0 +1,17 @@
+<section id="setup">
+<p class="label">2 · Live demo</p>
+<h2>Lab environment</h2>
+<div class="rule"></div>
+<table style="font-size:28px; color:#2B2F36; width:1664px;">
+<tr><th style="width:14%; text-align:left;">Role</th><th style="width:30%; text-align:left;">Host name</th><th style="width:16%; text-align:left;">IP address</th><th style="text-align:left;">Content</th></tr>
+<tr><td>Target</td><td>www.cjlab.com</td><td>10.9.0.5</td><td>Alice’s Cupcakes, with an “Explore Menu” button</td></tr>
+<tr><td>Attacker</td><td>www.cjlab-attacker.com</td><td>10.9.0.105</td><td>A page with one button that leads to hacked.html</td></tr>
+</table>
+<ul style="margin-top:56px;">
+<li>Two Apache containers on a Docker network, 10.9.0.0/24, inside an Ubuntu VM</li>
+<li>Both host names are mapped in <span class="mono">/etc/hosts</span></li>
+<li>The page files are mounted from the VM, so a change is visible after reloading the browser</li>
+</ul>
+<div class="foot"><p>Clickjacking: Attack and Mitigation</p><p class="pageno"></p></div>
+<aside>The lab has two Apache containers: the target site, Alice’s Cupcakes, and the attacker’s site. Both names resolve through /etc/hosts. I use a small script to switch the files between stages, so the demo doesn’t depend on typing code live.</aside>
+</section>

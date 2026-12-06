@@ -1,0 +1,26 @@
+<section id="headers">
+<p class="label">3 · Mitigation techniques</p>
+<h2>Mitigation 2: X-Frame-Options and CSP</h2>
+<div class="rule"></div>
+<div class="cols" style="align-items:flex-start; gap:56px;">
+<div style="width:900px; display:flex; flex-direction:column;">
+<p class="cap">image_defender/apache_defender.conf (Task 5)</p>
+<div class="code">
+<p>Header set <span class="k">X-Frame-Options</span> "DENY"</p>
+<p>Header set <span class="k">Content-Security-Policy</span> \</p>
+<p>&#160;&#160;"frame-ancestors 'none';"</p>
+</div>
+<ul style="margin-top:36px;">
+<li><b>X-Frame-Options</b> (RFC 7034): DENY or SAMEORIGIN</li>
+<li><b>CSP frame-ancestors</b>: 'none', 'self' or a list of allowed origins. It takes precedence over X-Frame-Options.</li>
+<li>The browser enforces both before any page script runs, so <span class="mono">sandbox</span> cannot bypass them.</li>
+</ul>
+</div>
+<div class="col" style="gap:16px;">
+<img class="fig" src="/_blob/f886fc95a5d4c8742d3432d36c0ed34d" alt="Firefox error page inside the attacker’s frame: Firefox Can’t Open This Page, because www.cjlab.com will not allow Firefox to display the page if another site has embedded it" style="width:708px; height:412px;">
+<p class="small muted"><b>Figure 3.</b> With X-Frame-Options set, Firefox refuses to display the framed target.</p>
+</div>
+</div>
+<div class="foot"><p>Clickjacking: Attack and Mitigation</p><p class="pageno"></p></div>
+<aside>DEMO: stage.sh 5x, which rebuilds the target container in a few seconds, then reload. Firefox now shows “Can’t Open This Page” inside the frame. Then stage.sh 5c for CSP frame-ancestors: the same result. Clicking the old button position still opens hacked.html, because that button belongs to the attacker’s page, but the disguise is gone, so the user would not be misled.</aside>
+</section>

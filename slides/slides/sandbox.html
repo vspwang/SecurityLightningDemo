@@ -1,0 +1,17 @@
+<section id="sandbox">
+<p class="label">3 · Mitigation techniques</p>
+<h2>Bypassing frame busting with sandbox</h2>
+<div class="rule"></div>
+<p class="cap">attacker.html (Task 4)</p>
+<div class="code">
+<p><span class="k">&lt;iframe</span> src="http://www.cjlab.com" <span class="r">sandbox</span><span class="k">&gt;&lt;/iframe&gt;</span></p>
+</div>
+<ul style="margin-top:44px;">
+<li>An empty <span class="mono">sandbox</span> attribute disables scripts, forms, pop-ups and top-level navigation in the frame.</li>
+<li>The frame-busting function never runs, but the page is still displayed normally.</li>
+<li>Result in the demo: the disguise is restored, and the click again opens hacked.html.</li>
+<li>Other known bypasses include onbeforeunload prompts and 204 responses (Rydstedt et al., 2010).</li>
+</ul>
+<div class="foot"><p>Clickjacking: Attack and Mitigation</p><p class="pageno"></p></div>
+<aside>DEMO: stage.sh 4, then type www.cjlab-attacker.com in the address bar. The attack works again. The sandbox attribute prevents the target’s JavaScript from running, while the page still renders. This shows the weakness of defenses that run inside the page: the framing page can disable them.</aside>
+</section>

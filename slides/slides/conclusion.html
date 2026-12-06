@@ -1,0 +1,13 @@
+<section id="conclusion">
+<p class="label">4 · Conclusion</p>
+<h2>Conclusion</h2>
+<div class="rule"></div>
+<ul>
+<li style="margin-bottom:28px;">Clickjacking requires only an iframe and a few lines of CSS, and it uses the victim’s own browser session.</li>
+<li style="margin-bottom:28px;">Defenses that run inside the page, such as frame busting, can be disabled by the framing page with the <span class="mono">sandbox</span> attribute.</li>
+<li style="margin-bottom:28px;">Server-side headers are enforced by the browser. Sites should send <span class="mono">Content-Security-Policy: frame-ancestors</span>, and X-Frame-Options for older browsers.</li>
+<li style="margin-bottom:28px;">SameSite cookies and confirmation of sensitive actions provide additional protection.</li>
+</ul>
+<div class="foot"><p>Clickjacking: Attack and Mitigation</p><p class="pageno"></p></div>
+<aside>In summary, the attack is simple to build, client-side defenses can be bypassed, and the reliable fix is a response header that the browser enforces.</aside>
+</section>
