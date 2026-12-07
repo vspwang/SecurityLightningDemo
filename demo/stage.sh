@@ -32,6 +32,7 @@ esac
 cp "$P/attacker.$A.html" "$LAB/attacker/attacker.html"
 cp "$P/attacker.$C.css"  "$LAB/attacker/attacker.css"
 cp "$P/index.$D.html"    "$LAB/defender/index.html"
+cp "$P/menu.html"        "$LAB/defender/menu.html"   # real destination of "Explore Menu"
 
 # Landing page of the hijacked click: plays media/hacked.mp4 (not in git).
 cp "$P/hacked.html"      "$LAB/attacker/hacked.html"

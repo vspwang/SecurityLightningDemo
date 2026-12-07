@@ -48,6 +48,7 @@ All commands run in a terminal inside the VM.
 ```bash
 ~/clickjacking/demo/stage.sh 1
 ```
+- In tab A, click “Explore Menu” to show the normal behavior: it opens the bakery’s menu page. Click “Back to Home”.
 - Reload tab B: the Cupcakes page, with a blue Malicious Button in the top-left corner.
 - Switch between tabs A and B to show the two pages look the same.
 - Say: *“With one iframe, the attacker’s site becomes a copy of the real one.”*

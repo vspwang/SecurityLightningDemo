@@ -14,6 +14,7 @@ demo/
   stage.sh           switches the lab between demo stages
   check_stages.py    automated load-and-click test of every stage
   parts/             attacker and defender files used by each stage
+    menu.html          real destination of the target site’s “Explore Menu” button
     hacked.html        landing page of the hijacked click (plays media/hacked.mp4)
     apache_*.conf      Apache configs (cache disabled; Task 5 headers)
   media/             hacked.mp4, the video played after the click (not tracked by git)
