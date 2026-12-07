@@ -1,3 +1,8 @@
+"""Load the attacker page at each demo stage, click "Explore Menu", and print where the browser ends up.
+
+Run inside the VM. Needs selenium, the snap Firefox and geckodriver.
+The frame-busting intervention is turned off so that stage 3 behaves as the lab intends.
+"""
 import subprocess, time, os
 from selenium import webdriver
 from selenium.webdriver.firefox.service import Service

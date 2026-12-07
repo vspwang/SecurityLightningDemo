@@ -33,6 +33,12 @@ cp "$P/attacker.$A.html" "$LAB/attacker/attacker.html"
 cp "$P/attacker.$C.css"  "$LAB/attacker/attacker.css"
 cp "$P/index.$D.html"    "$LAB/defender/index.html"
 
+# Landing page of the hijacked click: plays media/hacked.mp4 (not in git).
+cp "$P/hacked.html"      "$LAB/attacker/hacked.html"
+if [ -f "$DEMO/media/hacked.mp4" ] && ! cmp -s "$DEMO/media/hacked.mp4" "$LAB/attacker/hacked.mp4"; then
+  cp "$DEMO/media/hacked.mp4" "$LAB/attacker/hacked.mp4"
+fi
+
 # The Apache conf is baked into the image: rebuild defender only when it changes.
 if ! cmp -s "$P/apache_defender.$F.conf" "$LAB/image_defender/apache_defender.conf"; then
   cp "$P/apache_defender.$F.conf" "$LAB/image_defender/apache_defender.conf"

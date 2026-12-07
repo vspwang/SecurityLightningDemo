@@ -6,16 +6,23 @@ The demo shows the attack, a JavaScript frame-busting defense, an attacker
 bypass using `sandbox`, and the server-side fix with `X-Frame-Options` and
 `Content-Security-Policy: frame-ancestors`.
 
-## Layout
+## Project Structure
 
 ```
 demo/
-  stage.sh        switch the lab between demo stages
-  parts/          attacker/defender files for each stage
-  check.py        automated load-and-click test of every stage
-  DEMO.md         run sheet: checklist, timing, troubleshooting, Q&A
-slides/           slide source (deck.json, deck.css, one HTML file per slide)
-docs/             SEED lab handout
+  README.md          step-by-step demo guide
+  stage.sh           switches the lab between demo stages
+  check_stages.py    automated load-and-click test of every stage
+  parts/             attacker and defender files used by each stage
+    hacked.html        landing page of the hijacked click (plays media/hacked.mp4)
+    apache_*.conf      Apache configs (cache disabled; Task 5 headers)
+  media/             hacked.mp4, the video played after the click (not tracked by git)
+slides/
+  deck.json          slide order, sections and fonts
+  deck.css           shared slide styles
+  pages/             one HTML file per slide, with speaker notes
+docs/
+  Web_Clickjacking_Cupcakes.pdf   SEED lab handout
 ```
 
 ## Setup
@@ -34,16 +41,20 @@ Tested on Ubuntu 26.04 (ARM64, UTM) with Docker 29 and Firefox 154.
    sudo usermod -aG docker $USER   # log out and back in afterwards
    printf "10.9.0.5 www.cjlab.com\n10.9.0.105 www.cjlab-attacker.com\n" | sudo tee -a /etc/hosts
    ```
-3. Copy this repo’s `demo/` folder to `~/clickjacking/demo`, then disable caching
-   on the attacker site and start the containers:
+3. Copy this repository’s `demo/` folder to `~/clickjacking/demo`, then disable
+   caching on the attacker site and start the containers:
    ```bash
    cp ~/clickjacking/demo/parts/apache_attacker.conf ~/clickjacking/Labsetup-arm/image_attacker/
    cd ~/clickjacking/Labsetup-arm && docker compose up -d --build
    ```
-   `stage.sh` expects the lab at `~/clickjacking/Labsetup-arm`. If you use the x86 `Labsetup.zip`, change `LAB` at the top of `stage.sh`.
-4. In Firefox, open `about:config` and set
-   `dom.security.framebusting_intervention.enabled` to `false`. Otherwise
-   Firefox blocks the frame-busting redirect itself and stage 3 shows nothing.
+   `stage.sh` expects the lab at `~/clickjacking/Labsetup-arm`. If you use the
+   x86 `Labsetup.zip`, change `LAB` at the top of `stage.sh`.
+4. Put the video to play after the click at `~/clickjacking/demo/media/hacked.mp4`.
+   Use H.264 or AV1. Firefox on Linux cannot play HEVC.
+5. In Firefox, open `about:config` and set:
+   - `dom.security.framebusting_intervention.enabled` to `false`. Otherwise
+     Firefox blocks the frame-busting redirect itself, and stage 3 shows nothing.
+   - `media.autoplay.default` to `0`, so the video plays with sound.
 
 ## Usage
 
@@ -52,13 +63,15 @@ Tested on Ubuntu 26.04 (ARM64, UTM) with Docker 29 and Firefox 154.
 ```
 
 Then reload `http://www.cjlab-attacker.com` with Ctrl+Shift+R. See
-[demo/DEMO.md](demo/DEMO.md) for what each stage shows and the presentation flow.
+[demo/README.md](demo/README.md) for the full presentation flow and what each
+stage shows.
 
-To test all stages automatically (requires `selenium`, `geckodriver` and the snap Firefox):
+To test all stages automatically (requires `selenium`, `geckodriver` and the
+snap Firefox):
 
 ```bash
 python3 -m venv ~/clickjacking/.venv && ~/clickjacking/.venv/bin/pip install selenium
-~/clickjacking/.venv/bin/python demo/check.py
+~/clickjacking/.venv/bin/python ~/clickjacking/demo/check_stages.py
 ```
 
 ## Credits

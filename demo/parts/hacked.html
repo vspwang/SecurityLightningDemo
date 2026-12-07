@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>You Have Been Hacked</title>
+        <meta charset="utf-8"/>
+        <style>
+            html, body { margin: 0; height: 100%; background: #000; }
+            video { width: 100%; height: 100%; object-fit: contain; display: block; }
+            #note { position: fixed; bottom: 16px; width: 100%; text-align: center;
+                    color: #ccc; font: 16px Arial, sans-serif; display: none; }
+        </style>
+    </head>
+
+    <body>
+        <!-- Landing page of the hijacked click: plays the demo video -->
+        <video id="v" src="hacked.mp4" autoplay playsinline controls></video>
+        <p id="note">Autoplay with sound is blocked: click the video for sound.</p>
+
+        <script>
+            // Try to play with sound; if the browser blocks it, play muted instead.
+            const v = document.getElementById('v');
+            const note = document.getElementById('note');
+            v.play().catch(() => {
+                v.muted = true;
+                note.style.display = 'block';
+                v.addEventListener('click', () => { v.muted = false; v.play(); }, { once: true });
+                v.play().catch(() => {
+                    // Even muted autoplay is blocked: wait for a click.
+                    note.textContent = 'Click anywhere to play.';
+                    document.addEventListener('click', () => { v.muted = false; v.play(); }, { once: true });
+                });
+            });
+        </script>
+    </body>
+</html>
